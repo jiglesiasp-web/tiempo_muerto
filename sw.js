@@ -1,5 +1,5 @@
 /* Sube este número cada vez que cambies index.html para forzar la actualización. */
-const VERSION = "tiempo-muerto-v5";
+const VERSION = "tiempo-muerto-v9";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"

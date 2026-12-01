@@ -18,8 +18,8 @@
 <style>
 :root{
   --night:#0B0B0D; --asphalt:#141417; --asphalt-hi:#1C1C21; --pit:#09090B;
-  --line:#26262B; --line-soft:#1C1C20;
-  --chalk:#F4F2ED; --dim:#8E8C95; --faint:#5E5C66;
+  --line:#26262B; --line-soft:#1C1C20; --line-strong:#66666F;   /* 3,24:1 sobre panel */
+  --chalk:#F4F2ED; --dim:#9794A0; --faint:#7F7D88;
   --clay:#E0542F; --clay-hot:#FF6A3D; --clay-deep:#7A2A16;
   --mint:#3DDC97; --gold:#FFC53D; --slate:#7E8AA6; --calm:#8E86C9;
   --s1:#B90194; --s2:#0AA3B6; --s3:#797A01; --s4:#6C84FE; --s5:#018455;
@@ -54,7 +54,7 @@ button{font:inherit; color:inherit; cursor:pointer; background:none; border:none
 .sync.on i{background:var(--mint)} .sync.local i{background:var(--gold)}
 .sync.fail{color:var(--clay-hot)} .sync.fail i{background:var(--clay-hot)}
 .ghost{font-size:10.5px; font-weight:700; font-stretch:112%; letter-spacing:.12em; text-transform:uppercase;
-  padding:8px 13px; border:1px solid var(--line); color:var(--dim)}
+  padding:8px 13px; border:1px solid var(--line-strong); color:var(--dim)}
 .ghost:hover{border-color:var(--clay); color:var(--chalk)}
 
 /* ── tesis ────────────────────────────────────────── */
@@ -93,6 +93,40 @@ button{font:inherit; color:inherit; cursor:pointer; background:none; border:none
 .sleepline .pill{font-size:9.5px; font-weight:700; font-stretch:112%; letter-spacing:.11em; text-transform:uppercase;
   padding:3px 7px; border:1px solid currentColor; margin-left:auto}
 .sleepline .pill.ok{color:var(--mint)} .sleepline .pill.bad{color:var(--clay-hot)}
+
+/* ── vista de hoy ─────────────────────────────────── */
+.today{border-bottom:1px solid var(--line); padding:20px 0 22px;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:36px; align-items:start}
+@media (max-width:900px){.today{grid-template-columns:minmax(0,1fr); gap:24px; padding:18px 0}}
+.today .eyebrow.on{color:var(--clay)}
+.tnow{font-size:clamp(25px,3.6vw,36px); font-weight:800; font-stretch:112%; letter-spacing:-.022em;
+  line-height:1.1; margin-top:11px; display:flex; align-items:center; gap:11px}
+.tnow .r{width:5px; height:1.05em; flex:none}
+.tnow.quiet{font-size:clamp(19px,2.4vw,24px); color:var(--dim); font-weight:700}
+.tmeta{font-family:var(--mono); font-size:12.5px; color:var(--dim); margin-top:9px}
+.twhy{font-size:12.5px; color:var(--faint); margin-top:7px; max-width:48ch; line-height:1.5}
+.tact{display:flex; gap:9px; margin-top:15px; flex-wrap:wrap}
+.tact button{padding:10px 15px; border:1px solid var(--line-strong); font-size:11px; font-weight:700;
+  font-stretch:112%; letter-spacing:.12em; text-transform:uppercase; color:var(--dim)}
+.tact button:hover{border-color:var(--chalk); color:var(--chalk)}
+.tact .main{background:var(--mint); border-color:var(--mint); color:#04150D}
+.tact .main:hover{background:#5FE8AC; color:#04150D}
+.tlist{display:flex; flex-direction:column; margin-top:11px; border-top:1px solid var(--line-soft)}
+.trow{display:flex; align-items:center; gap:11px; padding:9px 2px; border-bottom:1px solid var(--line-soft)}
+.trow .t{font-family:var(--mono); font-size:12.5px; color:var(--dim); width:104px; flex:none}
+.trow .r{width:4px; height:17px; flex:none}
+.trow .n{font-weight:600; font-size:13.5px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.trow .m{font-size:9.5px; font-weight:700; font-stretch:112%; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--faint); margin-left:auto; flex:none; padding-left:8px}
+.trow .ck{width:28px; height:28px; border:1px solid var(--line-strong); display:grid; place-items:center;
+  color:var(--faint); flex:none; font-size:13px}
+.trow .ck:hover{border-color:var(--mint); color:var(--mint)}
+.trow.ok .n{color:var(--faint); text-decoration:line-through}
+.trow.ok .ck{color:var(--mint); border-color:var(--mint)}
+.trow.live{box-shadow:inset 3px 0 0 var(--clay-hot); padding-left:9px; margin-left:-9px}
+.trow.gone2{opacity:.45}
+.tsum{font-size:12.5px; color:var(--dim); margin-top:11px; line-height:1.55}
+.tsum b{color:var(--chalk); font-weight:600}
 
 /* ── maqueta ──────────────────────────────────────── */
 .cols{display:grid; grid-template-columns:320px minmax(0,1fr); gap:24px; align-items:start; margin-top:26px}
@@ -143,7 +177,7 @@ form.add{padding:14px 15px; border-top:1px solid var(--line); display:grid; grid
 form.add label{display:flex; flex-direction:column; gap:5px; font-size:9.5px; font-weight:700; font-stretch:112%;
   letter-spacing:.15em; text-transform:uppercase; color:var(--faint)}
 form.add label.full{grid-column:1/-1}
-input,select{background:var(--pit); border:1px solid var(--line); color:var(--chalk); padding:9px 10px;
+input,select{background:var(--pit); border:1px solid var(--line-strong); color:var(--chalk); padding:9px 10px;
   font-family:var(--disp); font-size:13px; width:100%; min-width:0}
 input[type=number],input[type=date],select{font-family:var(--mono)}
 input:focus,select:focus{border-color:var(--clay); outline:none}
@@ -157,7 +191,7 @@ input:focus,select:focus{border-color:var(--clay); outline:none}
 .brushes{display:flex; align-items:stretch; gap:7px; flex-wrap:wrap; padding:12px 15px; border-bottom:1px solid var(--line)}
 .brushes .lbl{font-size:10px; font-weight:700; font-stretch:112%; letter-spacing:.15em; text-transform:uppercase;
   color:var(--faint); align-self:center; margin-right:3px}
-.br{display:flex; align-items:center; gap:7px; padding:6px 11px 6px 8px; border:1px solid var(--line); font-size:11.5px; color:var(--dim)}
+.br{display:flex; align-items:center; gap:7px; padding:6px 11px 6px 8px; border:1px solid var(--line-strong); font-size:11.5px; color:var(--dim)}
 .br i{width:11px; height:11px; display:block; flex:none}
 .br:hover{border-color:var(--faint); color:var(--chalk)}
 .br[aria-pressed=true]{border-color:var(--chalk); color:var(--chalk); background:var(--asphalt-hi)}
@@ -174,7 +208,7 @@ input:focus,select:focus{border-color:var(--clay); outline:none}
 /* ── rejilla ──────────────────────────────────────── */
 .gridbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 15px; border-bottom:1px solid var(--line-soft)}
 .nav{display:flex; gap:3px}
-.nav button{width:28px; height:28px; border:1px solid var(--line); display:grid; place-items:center; color:var(--dim)}
+.nav button{width:28px; height:28px; border:1px solid var(--line-strong); display:grid; place-items:center; color:var(--dim)}
 .nav button:hover{border-color:var(--clay); color:var(--chalk)}
 .weeklabel{font-size:13px; font-weight:700; font-stretch:106%; min-width:200px}
 .weeklabel span{color:var(--faint); font-weight:500}
@@ -184,7 +218,7 @@ input:focus,select:focus{border-color:var(--clay); outline:none}
 .tools input[type=number]{width:54px; padding:6px; font-size:12px; text-align:center}
 .scroller{overflow-x:auto; padding:0 15px 15px}
 .daypick{display:none; grid-template-columns:repeat(7,1fr); gap:4px; padding:11px 15px; border-bottom:1px solid var(--line)}
-.dchip{display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 2px 5px; border:1px solid var(--line); min-width:0}
+.dchip{display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 2px 5px; border:1px solid var(--line-strong); min-width:0}
 .dchip .dd{font-size:8.5px; font-weight:700; font-stretch:112%; letter-spacing:.1em; text-transform:uppercase; color:var(--faint)}
 .dchip .dn{font-family:var(--mono); font-size:13px; font-weight:500}
 .dchip .dfree{font-size:9.5px; color:var(--dim)}
@@ -211,6 +245,7 @@ input:focus,select:focus{border-color:var(--clay); outline:none}
 .hl.end{height:16px; align-items:flex-start; color:var(--faint)}
 .endsp{height:16px}
 .cell{height:15px; border-right:1px solid var(--line-soft); position:relative; touch-action:none; cursor:cell}
+.cell:focus-visible{outline:2px solid var(--clay-hot); outline-offset:-2px; z-index:4}
 .cell.hr{border-bottom:1px solid var(--line-soft)}
 .cal .cell:nth-child(8n+8){border-right:1px solid var(--line)}
 .cell.free{background:var(--pit)}
@@ -284,15 +319,32 @@ input:focus,select:focus{border-color:var(--clay); outline:none}
 .sheet .box{background:var(--asphalt); border:1px solid var(--line); max-width:620px; width:100%; padding:18px}
 .sheet h3{font-size:12px; font-stretch:112%; letter-spacing:.16em; text-transform:uppercase; font-weight:700}
 .sheet p{font-size:12px; color:var(--dim); margin-top:7px; line-height:1.55}
-.sheet textarea{width:100%; height:190px; margin-top:12px; background:var(--pit); border:1px solid var(--line);
+.sheet textarea{width:100%; height:190px; margin-top:12px; background:var(--pit); border:1px solid var(--line-strong);
   color:var(--chalk); font-family:var(--mono); font-size:11px; padding:10px; resize:vertical}
 .sheet .btns{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
-.sheet .btns button{padding:9px 14px; border:1px solid var(--line); font-size:11px; font-weight:700;
+.sheet .btns button{padding:9px 14px; border:1px solid var(--line-strong); font-size:11px; font-weight:700;
   font-stretch:112%; letter-spacing:.11em; text-transform:uppercase; color:var(--dim)}
 .sheet .btns button:hover{border-color:var(--chalk); color:var(--chalk)}
 .sheet .btns .main{background:var(--clay); color:#140603; border-color:var(--clay)}
 .sheet .btns .main:hover{background:var(--clay-hot); color:#140603}
 .sheet .msg{font-size:11.5px; color:var(--mint); margin-top:9px; min-height:16px}
+.sheet .box{max-height:88vh; overflow-y:auto}
+.backups{margin-top:16px; padding-top:15px; border-top:1px solid var(--line)}
+.backups h3{margin-bottom:8px}
+.backups p{font-size:11.5px; color:var(--dim); margin-top:0}
+.backups p.aviso{color:var(--faint); margin-top:7px; line-height:1.5}
+.backups b{color:var(--chalk); font-weight:600}
+.backups .none{color:var(--faint); margin-top:10px}
+#snaplist{display:flex; flex-direction:column; margin-top:11px}
+.snap{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line-soft); flex-wrap:wrap}
+.snap .w{font-family:var(--mono); font-size:11.5px; color:var(--chalk); width:104px; flex:none}
+.snap .l{font-size:11px; color:var(--accent-hot); flex:none}
+.snap .s{font-size:11px; color:var(--faint); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.snap button{margin-left:auto; flex:none; padding:5px 10px; border:1px solid var(--line-strong);
+  font-size:10px; font-weight:700; font-stretch:112%; letter-spacing:.1em; text-transform:uppercase; color:var(--dim)}
+.snap button:hover{border-color:var(--chalk); color:var(--chalk)}
+.ghost.alerta{border-color:var(--accent); color:var(--chalk)}
+.ghost.alerta::after{content:""; width:6px; height:6px; background:var(--accent-hot); display:inline-block; margin-left:7px; transform:translateY(-1px)}
 #tip{position:fixed; z-index:50; pointer-events:none; opacity:0; transition:opacity .1s; background:#000;
   border:1px solid var(--line); padding:8px 10px; font-size:11.5px; line-height:1.5; max-width:228px}
 #tip b{font-weight:700; font-stretch:106%; display:block; margin-bottom:2px}
@@ -300,7 +352,7 @@ input:focus,select:focus{border-color:var(--clay); outline:none}
 #tip em{font-style:normal; color:var(--mint)}
 .foot{margin-top:28px; padding-top:15px; border-top:1px solid var(--line-soft); font-size:11.5px; color:var(--faint); display:flex; gap:20px; flex-wrap:wrap}
 .mobbar{display:none; align-items:center; gap:11px; padding:10px 13px; border-bottom:1px solid var(--line)}
-.mobbar button{display:flex; align-items:center; gap:8px; padding:9px 15px; border:1px solid var(--line);
+.mobbar button{display:flex; align-items:center; gap:8px; padding:9px 15px; border:1px solid var(--line-strong);
   font-size:12.5px; font-weight:700; font-stretch:106%; color:var(--dim); flex:none}
 .mobbar button .dot{width:9px; height:9px; background:var(--line); display:block}
 .mobbar button[aria-pressed=true]{border-color:var(--clay); color:var(--chalk); background:rgba(224,84,47,.14)}
@@ -386,6 +438,8 @@ input:focus,select:focus{border-color:var(--clay); outline:none}
     </div>
   </section>
 
+  <section class="today" id="today"></section>
+
   <div class="cols">
     <aside class="panel">
       <div class="phead"><h2>Exámenes</h2><span class="count" id="subcount"></span></div>
@@ -424,9 +478,9 @@ input:focus,select:focus{border-color:var(--clay); outline:none}
           <span class="cap">Me acuesto</span>
           <select id="dnight" aria-label="Hora a la que te acuestas"></select>
           <span class="cap">Sueño objetivo</span>
-          <input id="sleeptgt" type="number" min="0" max="12" step="0.5">
+          <input id="sleeptgt" type="number" min="0" max="12" step="0.5" aria-label="Objetivo de horas de sueño">
           <span class="cap">Tope diario</span>
-          <input id="maxday" type="number" min="0.5" max="14" step="0.5">
+          <input id="maxday" type="number" min="0.5" max="14" step="0.5" aria-label="Tope de horas de estudio al día">
           <button class="br" id="squeeze" aria-pressed="true" style="padding:7px 11px"><i style="background:#B08968"></i>Exprimir tiempo muerto</button>
           <button class="go alt" id="gen" style="grid-column:auto; padding:9px 14px">Generar plan</button>
         </div>
@@ -475,10 +529,19 @@ input:focus,select:focus{border-color:var(--clay); outline:none}
     <textarea id="datajson" spellcheck="false" aria-label="Datos en formato JSON"></textarea>
     <div class="btns">
       <button class="main" id="datacopy">Copiar</button>
+      <button id="datadl">Descargar copia</button>
       <button id="dataload">Cargar lo pegado</button>
       <button id="dataclose">Cerrar</button>
     </div>
     <p class="msg" id="datamsg"></p>
+    <div class="backups">
+      <h3>Copias de seguridad</h3>
+      <p id="dlinfo"></p>
+      <p class="aviso">Las copias de abajo viven <b>en este navegador</b>: te salvan de un
+        borrado accidental o de una importación mal pegada, pero no de perder el aparato.
+        Para eso, descárgate una de vez en cuando.</p>
+      <div id="snaplist"></div>
+    </div>
   </div>
 </div>
 
@@ -524,7 +587,8 @@ const wd=d=>(d.getDay()+6)%7;
 const monday=d=>addDays(d,-wd(d));
 const dayDiff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const now=new Date(), TODAY=iso(now);
-const NOWSLOT=now.getHours()*SPH+(now.getMinutes()>=30?1:0);
+const nowSlot=()=>{const d=new Date(); return d.getHours()*SPH+(d.getMinutes()>=30?1:0);};
+const nowMin=()=>new Date().getMinutes()%30;
 const fmt=s=>{const d=parse(s); return `${d.getDate()} ${MONTHS[d.getMonth()]}`;};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const hx=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
@@ -612,6 +676,78 @@ function save(){
     else if(!lsOk) setSync("fail","no se puede guardar");
   },400);
 }
+/* ═══ copias de seguridad ═══ */
+const SNAP=LS+"-snaps", LASTDL=LS+"-lastdl", MAXSNAP=10;
+const snaps=()=>{try{return JSON.parse(localStorage.getItem(SNAP)||"[]")}catch(e){return []}};
+function snapshot(label,force){
+  try{
+    const list=snaps(), hoy=iso(new Date());
+    if(!force&&list[0]&&list[0].t.slice(0,10)===hoy) return;   // una automática al día
+    const out=[{t:new Date().toISOString(), label, data:JSON.stringify(S)}, ...list].slice(0,MAXSNAP);
+    for(;;){
+      try{ localStorage.setItem(SNAP,JSON.stringify(out)); break; }
+      catch(e){ if(out.length<=1) return; out.pop(); }          // sin espacio: cae la más vieja
+    }
+  }catch(e){}
+}
+function resumen(json){
+  try{
+    const d=JSON.parse(json);
+    const bloques=Object.values(d.plan||{}).reduce((a,x)=>a+Object.keys(x).length,0);
+    const pintado=Object.values(d.week||{}).reduce((a,x)=>a+Object.keys(x).length,0);
+    return `${(d.subjects||[]).length} exámenes · ${hNum(pintado)} h pintadas · ${hNum(bloques)} h de plan`;
+  }catch(e){ return "ilegible"; }
+}
+function haceCuanto(iso8601){
+  const ms=Date.now()-new Date(iso8601).getTime(), h=Math.round(ms/36e5);
+  if(h<1) return "hace un momento";
+  if(h<24) return "hace "+h+" h";
+  const d=Math.round(h/24);
+  return d===1?"ayer":"hace "+d+" días";
+}
+function restaurar(i){
+  const sn=snaps()[i]; if(!sn) return;
+  snapshot("antes de restaurar",true);
+  try{ S=norm(JSON.parse(sn.data)); }catch(e){ return; }
+  save(); render(); pintarCopias();
+  document.getElementById("datamsg").style.color="var(--success)";
+  document.getElementById("datamsg").textContent="Restaurada la copia de "+haceCuanto(sn.t)+".";
+}
+async function descargarCopia(){
+  const nombre=`tiempo-muerto-${iso(new Date())}.json`, texto=JSON.stringify(S,null,1);
+  let ok=false;
+  try{ const dl=await claude.use("downloads"); if(dl){ await dl.save({filename:nombre,data:texto}); ok=true; } }catch(e){}
+  if(!ok){
+    try{
+      const a=document.createElement("a"), url=URL.createObjectURL(new Blob([texto],{type:"application/json"}));
+      a.href=url; a.download=nombre; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); ok=true;
+    }catch(e){}
+  }
+  if(ok){ try{localStorage.setItem(LASTDL,new Date().toISOString())}catch(e){} pintarCopias(); avisoCopia(); }
+  const m=document.getElementById("datamsg");
+  m.style.color=ok?"var(--success)":"var(--accent-hot)";
+  m.textContent=ok?"Copia descargada. Guárdala fuera de este aparato.":"Este navegador no deja descargar. Usa Copiar y pégala en una nota.";
+}
+function ultimaDescarga(){ try{return localStorage.getItem(LASTDL)}catch(e){return null} }
+function avisoCopia(){
+  const b=document.getElementById("datos"), ult=ultimaDescarga();
+  const viejo=!ult||(Date.now()-new Date(ult).getTime())>12096e5;    // 14 días
+  b.classList.toggle("alerta", viejo&&S&&S.subjects.length>0);
+}
+function pintarCopias(){
+  const list=snaps(), ult=ultimaDescarga();
+  document.getElementById("dlinfo").innerHTML=ult
+    ? `Última descarga: <b>${haceCuanto(ult)}</b>`
+    : `<b>Nunca has descargado una copia.</b> Si este navegador borra sus datos, se va todo.`;
+  document.getElementById("snaplist").innerHTML=list.length
+    ? list.map((x,i)=>`<div class="snap">
+        <span class="w">${haceCuanto(x.t)}</span>
+        <span class="l">${esc(x.label)}</span>
+        <span class="s">${resumen(x.data)}</span>
+        <button data-snap="${i}">Restaurar</button></div>`).join("")
+    : `<p class="none">Todavía no hay copias. Se crea una al abrir cada día y antes de cada cambio grande.</p>`;
+}
+
 async function boot(){
   let local=null;
   try{ local=JSON.parse(localStorage.getItem(LS)||localStorage.getItem("tiempo-muerto-v2")||"null"); }catch(e){}
@@ -625,6 +761,7 @@ async function boot(){
       const data=snap&&snap.exists?snap.data():null;
       setSync("on","en tu cuenta");
       if(data&&typeof data==="object"){ S=norm(data); render(); } else save();
+      snapshot("del día"); avisoCopia();
       return;
     }
   }catch(e){}
@@ -651,7 +788,7 @@ function studyKind(d,i,date){                   /* free | light | audio | null *
   return k||null;
 }
 const studiable=(d,i,date)=>studyKind(d,i,date)!==null;
-const past=(date,i)=>date<TODAY||(date===TODAY&&i<NOWSLOT);
+const past=(date,i)=>date<TODAY||(date===TODAY&&i<nowSlot());
 
 /* sesiones de entreno del día, como tramos con intensidad */
 function sessions(d){
@@ -707,7 +844,8 @@ function availableUntilLast(){
   const live=S.subjects.filter(s=>s.date>=TODAY);
   if(!live.length) return {h:0,last:null};
   const last=live.reduce((m,s)=>s.date>m?s.date:m,TODAY);
-  let h=0; for(let d=parse(TODAY); iso(d)<=last; d=addDays(d,1)) h+=freeOn(iso(d));
+  const cap=Math.round(S.maxDay*SPH);
+  let h=0; for(let d=parse(TODAY); iso(d)<=last; d=addDays(d,1)) h+=Math.min(freeOn(iso(d)),cap);
   return {h,last};
 }
 function missedClasses(){
@@ -765,14 +903,30 @@ function dayLoad(d){
   return L;
 }
 
+/* ═══ el plan de hoy, agrupado en sesiones ═══ */
+function todaySessions(){
+  const day=S.plan[TODAY]||{}, out=[];
+  for(const i of Object.keys(day).map(Number).sort((a,b)=>a-b)){
+    const b=day[i], last=out[out.length-1];
+    if(last&&last.end===i&&last.s===b.s&&last.mode===b.mode&&last.nap===!!b.nap){
+      last.end=i+1; last.slots.push(i); last.done=last.done&&!!b.done;
+    } else out.push({start:i,end:i+1,s:b.s,mode:b.mode,nap:!!b.nap,why:b.why,done:!!b.done,slots:[i]});
+  }
+  return out;
+}
+
 /* ═══ generador ═══ */
 function generate(){
-  setRange();
+  snapshot("del día"); setRange();
   const keep={}, spent={};
   S.subjects.forEach(s=>spent[s.id]=0);
   for(const date in S.plan) if(date<TODAY){
     keep[date]=S.plan[date];
-    for(const k in S.plan[date]){const id=S.plan[date][k].s; if(id in spent) spent[id]++;}
+    for(const k in S.plan[date]){
+      const b=S.plan[date][k];
+      /* solo cuenta lo que marcaste hecho: lo no hecho vuelve a la cola */
+      if(b.done&&b.mode!=="audio"&&b.s in spent) spent[b.s]++;
+    }
   }
   const miss=missedClasses();
   const live=S.subjects.filter(s=>s.date>=TODAY)
@@ -972,14 +1126,14 @@ function render(short){
     const d=addDays(ws,x), date=iso(d);
     g+=`<div class="dh ${date===TODAY?"today":""} ${date<TODAY?"past":""} ${isAway(date)?"away":""}"><div class="d">${DAYS[x]}</div><div class="n">${d.getDate()}</div></div>`;
   }
-  const minNow=now.getMinutes()%30;
+  const NS=nowSlot(), minNow=nowMin();
   for(const i of range()){
     g+=`<div class="hl ${i%SPH?"half":""}">${i%SPH?"·":slotLabel(i)}</div>`;
     for(const x of cols){
       const date=iso(addDays(ws,x)), cat=catAt(x,i), lvl=lvlAt(x,i), bl=planAt(date,i);
       const hr=i%SPH?" hr":"";
-      const dd=`data-d="${x}" data-i="${i}" data-date="${date}"`;
-      const nl=(date===TODAY&&i===NOWSLOT)?`<span class="nowline" style="top:${minNow/30*100}%"></span>`:"";
+      const dd=`data-d="${x}" data-i="${i}" data-date="${date}" tabindex="-1" role="gridcell" aria-label="${DAYS[x]} ${slotLabel(i)}"`;
+      const nl=(date===TODAY&&i===NS)?`<span class="nowline" style="top:${minNow/30*100}%"></span>`:"";
       if(bl&&bl.nap){
         const run=planAt(date,i-1)?.nap;
         g+=`<div class="cell study nap${bl.done?" done":""}${hr}" ${dd}>
@@ -1020,6 +1174,7 @@ function render(short){
   g+=`<div class="hl end">${pad(S.dayEnd)}:00</div>`;
   for(const x of cols) g+=`<div class="endsp"></div>`;
   cal.innerHTML=g;
+  const first=cal.querySelector(".cell"); if(first) first.tabIndex=0;
 
   /* barras de horas útiles */
   const data=[];
@@ -1069,6 +1224,8 @@ function render(short){
   else if(S.example) n.innerHTML=`<span class="ic">●</span><div><b>Semana de ejemplo</b>: doble sesión, clases, competición el sábado y los viajes del finde. Pinta la tuya encima y pulsa <b>Generar plan</b>.</div>`;
   else n.innerHTML="";
 
+  renderToday();
+
   /* reglas aplicadas */
   const hard=S.subjects.length&&Object.values(st).some(v=>v.assigned);
   document.getElementById("rules").innerHTML=`
@@ -1081,6 +1238,74 @@ function render(short){
     <div class="rule ${hard?"on":""}"><b>Siesta en los días duros</b><span>Con carga alta o doble sesión el plan reserva <span class="mono">30–60 min</span> en el bajón, acabando al menos 30 min antes de volver a entrenar.</span></div>
     <div class="rule ${hard?"on":""}"><b>La cama no se toca</b><span>A partir de <span class="mono">${slotLabel(S.night)}</span> no se planifica nada. Si falta tiempo se recorta del objetivo, nunca del sueño.</span></div>`;
 }
+
+/* ═══ vista de hoy ═══ */
+function renderToday(){
+  const el=document.getElementById("today");
+  const ses=todaySessions(), NS=nowSlot();
+  const name=id=>{const x=S.subjects.find(y=>y.id===id); return x?x.name:"";};
+  const color=id=>{const i=S.subjects.findIndex(y=>y.id===id); return i<0?"#8E86C9":PAL[i%PAL.length];};
+  const label=x=>x.nap?"Siesta":x.why==="recover"?"recuperar clase":x.mode==="audio"?"audio":x.mode==="light"?"repaso":"materia nueva";
+  const pend=ses.filter(x=>!x.done&&x.end>NS);
+  const live=ses.find(x=>x.start<=NS&&x.end>NS&&!x.done);
+  const next=pend.find(x=>x.start>NS);
+  const doneSl=ses.filter(x=>x.done).reduce((a,x)=>a+x.slots.length,0);
+  const leftSl=pend.reduce((a,x)=>a+x.slots.length,0);
+  const d=new Date(), hhmm=`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+  let head;
+  if(!ses.length){
+    head=`<p class="eyebrow">Hoy · ${hhmm}</p>
+      <p class="tnow quiet">Sin plan para hoy</p>
+      <p class="twhy">Pulsa <b>Generar plan</b> y te coloco las horas en los huecos que te quedan.</p>`;
+  } else if(live){
+    head=`<p class="eyebrow on">Ahora · ${hhmm}</p>
+      <p class="tnow"><i class="r" style="background:${live.nap?"#8E86C9":color(live.s)}"></i>${live.nap?"Siesta":esc(name(live.s))}</p>
+      <p class="tmeta">${slotLabel(live.start)}–${slotLabel(live.end)} · ${fmtH(live.slots.length)} · ${label(live)}</p>
+      <p class="twhy">${(WHY[live.why]||WHY.ok).d}</p>
+      <div class="tact"><button class="main" data-mark="${live.slots.join(",")}">Marcar hecho</button></div>`;
+  } else if(next){
+    const mins=(next.start-NS)*30-nowMin();
+    head=`<p class="eyebrow">Siguiente · en ${mins<60?mins+" min":fmtH(Math.round(mins/30))}</p>
+      <p class="tnow"><i class="r" style="background:${next.nap?"#8E86C9":color(next.s)}"></i>${next.nap?"Siesta":esc(name(next.s))}</p>
+      <p class="tmeta">${slotLabel(next.start)}–${slotLabel(next.end)} · ${fmtH(next.slots.length)} · ${label(next)}</p>
+      <p class="twhy">${(WHY[next.why]||WHY.ok).d}</p>
+      <div class="tact"><button data-mark="${next.slots.join(",")}">Ya lo hice</button></div>`;
+  } else {
+    head=`<p class="eyebrow">Hoy · ${hhmm}</p>
+      <p class="tnow quiet">${doneSl?"Día cerrado":"Nada más por hoy"}</p>
+      <p class="twhy">${doneSl?`Hiciste <b>${fmtH(doneSl)}</b> de las <b>${fmtH(ses.reduce((a,x)=>a+x.slots.length,0))}</b> planificadas. Lo que no marcaste vuelve a la cola al regenerar.`:"No queda nada planificado para hoy."}</p>`;
+  }
+
+  const rows=ses.map(x=>{
+    const over=x.end<=NS&&!x.done;
+    return `<div class="trow ${x.done?"ok":""} ${x.start<=NS&&x.end>NS?"live":""} ${over?"gone2":""}">
+      <span class="t">${slotLabel(x.start)}–${slotLabel(x.end)}</span>
+      <i class="r" style="background:${x.nap?"#8E86C9":color(x.s)}"></i>
+      <span class="n">${x.nap?"Siesta":esc(name(x.s))}</span>
+      <span class="m">${label(x)}</span>
+      <button class="ck" data-mark="${x.slots.join(",")}" aria-label="${x.done?"Desmarcar":"Marcar hecho"}">${x.done?"✓":"○"}</button>
+    </div>`;
+  }).join("");
+
+  el.innerHTML=`<div>${head}</div>
+    <div><p class="eyebrow">Lo que queda hoy · ${fmtH(leftSl)}</p>
+      ${ses.length?`<div class="tlist">${rows}</div>
+        <p class="tsum">Hecho <b>${fmtH(doneSl)}</b> · pendiente <b>${fmtH(leftSl)}</b>${
+          ses.some(x=>x.end<=NS&&!x.done)?` · se te ha pasado <b>${fmtH(ses.filter(x=>x.end<=NS&&!x.done).reduce((a,x)=>a+x.slots.length,0))}</b>, vuelve a la cola`:""}</p>`
+        :`<p class="tsum">Nada planificado.</p>`}</div>`;
+}
+document.getElementById("today").addEventListener("click",e=>{
+  const m=e.target.closest("[data-mark]"); if(!m) return;
+  const slots=m.dataset.mark.split(",").map(Number), day=S.plan[TODAY]||{};
+  const to=!slots.every(i=>day[i]&&day[i].done);
+  slots.forEach(i=>{ if(day[i]) day[i].done=to; });
+  save(); render();
+});
+setInterval(()=>{
+  if(iso(new Date())!==TODAY){ location.reload(); return; }   /* ha cambiado el día */
+  if(!drag) renderToday();
+},60000);
 
 /* ═══ pintar ═══ */
 const cal=document.getElementById("cal");
@@ -1129,6 +1354,33 @@ function endDrag(){
 cal.addEventListener("pointerup",endDrag);
 cal.addEventListener("pointercancel",()=>{ drag=null; });   // el navegador se quedó el gesto: no tocar nada
 
+/* ═══ teclado: moverse por la rejilla y aplicar la brocha ═══ */
+cal.setAttribute("role","grid");
+function focusCell(d,i){
+  const c=cal.querySelector(`.cell[data-d="${d}"][data-i="${i}"]`);
+  if(c){ cal.querySelectorAll('.cell[tabindex="0"]').forEach(x=>x.tabIndex=-1); c.tabIndex=0; c.focus(); }
+  return !!c;
+}
+cal.addEventListener("keydown",e=>{
+  const c=e.target.closest?.(".cell"); if(!c) return;
+  const d=+c.dataset.d, i=+c.dataset.i;
+  const cols=narrow?[dayPick]:[0,1,2,3,4,5,6], at=cols.indexOf(d);
+  const go=(nd,ni)=>{ e.preventDefault(); focusCell(nd,ni); };
+  if(e.key==="ArrowDown"&&i+1<SLOTS1) return go(d,i+1);
+  if(e.key==="ArrowUp"&&i-1>=SLOTS0) return go(d,i-1);
+  if(e.key==="ArrowRight"&&at<cols.length-1) return go(cols[at+1],i);
+  if(e.key==="ArrowLeft"&&at>0) return go(cols[at-1],i);
+  if(e.key==="Home") return go(d,SLOTS0);
+  if(e.key==="End") return go(d,SLOTS1-1);
+  if(e.key===" "||e.key==="Enter"){
+    e.preventDefault();
+    const b=S.plan[c.dataset.date]?.[i];
+    if(b) b.done=!b.done;
+    else { drag={erase:rawAt(d,i)===brushValue()||brush.cat===""}; apply(c); drag=null; }
+    S.example=false; save(); render(); focusCell(d,i);
+  }
+});
+
 /* ═══ tooltip ═══ */
 const tip=document.getElementById("tip");
 function showTip(html,e){
@@ -1142,9 +1394,9 @@ document.addEventListener("pointermove",e=>{
   if(drag||narrow){hideTip(); return;}
   const t=e.target;
   const sg=t.closest?.("[data-seg]");
-  if(sg){ showTip(`<b>${sg.dataset.seg}</b><span class="mono">${sg.dataset.n} h</span> de ${fmtH(WEEKSLOTS)} de la semana`,e); return; }
+  if(sg){ showTip(`<b>${esc(sg.dataset.seg)}</b><span class="mono">${sg.dataset.n} h</span> de ${fmtH(WEEKSLOTS)} de la semana`,e); return; }
   const sp=t.closest?.("[data-split]");
-  if(sp){ showTip(`<b>${sp.dataset.split}</b><span class="mono">${sp.dataset.deep} h</span> de materia nueva<br><span class="mono">${sp.dataset.light} h</span> de repaso`,e); return; }
+  if(sp){ showTip(`<b>${esc(sp.dataset.split)}</b><span class="mono">${sp.dataset.deep} h</span> de materia nueva<br><span class="mono">${sp.dataset.light} h</span> de repaso`,e); return; }
   const lo=t.closest?.("[data-load]");
   if(lo){ const d=window.__bars[+lo.dataset.load];
     showTip(`<b>${DAYS[d.x]} ${fmt(d.date)}</b>Carga de entreno: <span class="mono">${hNum(Math.round(d.load*SPH))}</span> unidades<br>(intensidad × horas)`,e); return; }
@@ -1237,6 +1489,7 @@ document.getElementById("addform").addEventListener("submit",e=>{
 });
 document.getElementById("subs").addEventListener("click",e=>{
   const id=e.target.closest("[data-del]")?.dataset.del; if(!id) return;
+  snapshot("del día");
   S.subjects=S.subjects.filter(s=>s.id!==id);
   for(const date in S.plan){
     for(const k in S.plan[date]) if(S.plan[date][k].s===id) delete S.plan[date][k];
@@ -1245,6 +1498,7 @@ document.getElementById("subs").addEventListener("click",e=>{
   S.example=false; save(); render();
 });
 document.getElementById("clear").onclick=()=>{
+  snapshot("antes de vaciar",true);
   const week={}; for(let d=0;d<7;d++) week[d]={};
   S={v:3,week,subjects:[],plan:{},away:[],maxDay:S.maxDay,dayStart:S.dayStart,dayEnd:S.dayEnd,night:S.night,sleepTarget:S.sleepTarget,squeeze:S.squeeze,example:false};
   weekOff=0; save(); render();
@@ -1253,8 +1507,13 @@ document.getElementById("clear").onclick=()=>{
 const sheet=document.getElementById("sheet"), dmsg=document.getElementById("datamsg");
 document.getElementById("datos").onclick=()=>{
   document.getElementById("datajson").value=JSON.stringify(S);
-  dmsg.textContent=""; sheet.hidden=false;
+  dmsg.textContent=""; pintarCopias(); sheet.hidden=false;
 };
+document.getElementById("datadl").onclick=descargarCopia;
+document.getElementById("snaplist").addEventListener("click",e=>{
+  const i=e.target.closest("[data-snap]")?.dataset.snap;
+  if(i!==undefined) restaurar(+i);
+});
 document.getElementById("dataclose").onclick=()=>{ sheet.hidden=true; };
 sheet.addEventListener("click",e=>{ if(e.target===sheet) sheet.hidden=true; });
 document.getElementById("datacopy").onclick=async()=>{
@@ -1264,6 +1523,7 @@ document.getElementById("datacopy").onclick=async()=>{
   catch(e){ dmsg.textContent="Cópialo a mano: ya está seleccionado (Ctrl+C o Cmd+C)."; }
 };
 document.getElementById("dataload").onclick=()=>{
+  snapshot("antes de importar",true);
   try{
     const d=JSON.parse(document.getElementById("datajson").value);
     if(!d||typeof d!=="object") throw 0;
@@ -1273,7 +1533,7 @@ document.getElementById("dataload").onclick=()=>{
 
 document.getElementById("f-date").min=TODAY;
 document.getElementById("f-date").value=iso(addDays(now,10));
-boot();
+boot().then(()=>{ snapshot("del día"); avisoCopia(); });
 </script>
 
 <script>

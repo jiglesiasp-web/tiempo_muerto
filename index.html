@@ -299,20 +299,52 @@ input:focus,select:focus{border-color:var(--clay); outline:none}
 #tip .mono{color:var(--clay-hot)}
 #tip em{font-style:normal; color:var(--mint)}
 .foot{margin-top:28px; padding-top:15px; border-top:1px solid var(--line-soft); font-size:11.5px; color:var(--faint); display:flex; gap:20px; flex-wrap:wrap}
+.mobbar{display:none; align-items:center; gap:11px; padding:10px 13px; border-bottom:1px solid var(--line)}
+.mobbar button{display:flex; align-items:center; gap:8px; padding:9px 15px; border:1px solid var(--line);
+  font-size:12.5px; font-weight:700; font-stretch:106%; color:var(--dim); flex:none}
+.mobbar button .dot{width:9px; height:9px; background:var(--line); display:block}
+.mobbar button[aria-pressed=true]{border-color:var(--clay); color:var(--chalk); background:rgba(224,84,47,.14)}
+.mobbar button[aria-pressed=true] .dot{background:var(--clay-hot)}
+.mobbar .tip{font-size:11px; color:var(--faint); line-height:1.35}
+.mobonly{display:none}
 @media (max-width:760px){
   .wrap{padding:0 13px 48px}
-  .daypick{display:grid}
+  .daypick{display:grid; gap:5px; padding:12px 13px}
+  .mobonly{display:flex}
   .chart,.loadrow{display:none}
   .brushes{flex-wrap:nowrap; overflow-x:auto; padding:11px 13px}
   .brushes .lbl{display:none}
-  .br{flex:none}
+  .br{flex:none; padding:9px 13px 9px 10px; font-size:12.5px}
   .scroller{padding:0 13px 13px}
   .gridbar{padding:11px 13px}
   .tools{margin-left:0; width:100%}
-  .phead,.subject,form.add,.hint,.notice,.why{padding-left:13px; padding-right:13px}
+  .phead,.subject,form.add,.hint,.notice,.why,.away{padding-left:13px; padding-right:13px}
   .legend{padding-left:0}
   .hero{padding:20px 0}
   .loadbar{height:64px}
+
+  /* la rejilla, a tamaño de dedo */
+  .cal{--lab:58px}
+  .cell{height:23px; touch-action:pan-y}
+  .cal.painting .cell{touch-action:none}
+  .hl{height:23px; font-size:11.5px; touch-action:pan-y}
+  .hl.end,.endsp{height:18px}
+  .cell.study .lab{font-size:11.5px; padding-left:8px}
+  .cell .cl{font-size:10px; opacity:.72; padding-left:7px}
+  .cell.study .tick{font-size:10px}
+  .dh{padding:11px 4px 12px}
+  .dh .d{font-size:11px}
+  .dh .n{font-size:20px}
+  .dchip{padding:8px 2px 7px}
+  .dchip .dd{font-size:9.5px}
+  .dchip .dn{font-size:15px}
+  .dchip .dfree{font-size:10.5px}
+  .dchip .dload{height:4px}
+  .nav button{width:34px; height:34px; font-size:16px}
+  .tools select,.tools input[type=number]{padding:8px 6px; font-size:13px}
+  .weeklabel{font-size:14px}
+  .legend,.hint{font-size:12px}
+  .rule span,.rule b{font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
 </style>
@@ -400,6 +432,10 @@ input:focus,select:focus{border-color:var(--clay); outline:none}
         </div>
       </div>
       <div class="daypick" id="daypick"></div>
+      <div class="mobbar mobonly">
+        <button id="paintmode" aria-pressed="false"><span class="dot"></span>Pintar</button>
+        <span class="tip" id="mobtip"></span>
+      </div>
       <div class="scroller">
         <div class="cal" id="cal"></div>
         <div class="chart" id="chart"></div>
@@ -499,7 +535,7 @@ const fmtH=sl=>hNum(sl)+" h";
 /* ═══ estado ═══ */
 let S=null, weekOff=0, brush={cat:"entreno",lvl:3}, store=null;
 const MQ=window.matchMedia("(max-width:760px)");
-let narrow=MQ.matches, dayPick=(new Date().getDay()+6)%7;
+let narrow=MQ.matches, dayPick=(new Date().getDay()+6)%7, paintMode=false;
 MQ.addEventListener("change",e=>{narrow=e.matches; if(S) render();});
 let SLOTS0=16, SLOTS1=48, SPD=0, WEEKSLOTS=0;
 function setRange(){ SLOTS0=S.dayStart*SPH; SLOTS1=S.dayEnd*SPH; SPD=SLOTS1-SLOTS0; WEEKSLOTS=SPD*7; }
@@ -928,7 +964,7 @@ function render(short){
   /* rejilla */
   const cols=narrow?[dayPick]:[0,1,2,3,4,5,6];
   const cal=document.getElementById("cal");
-  cal.className=narrow?"cal one":"cal";
+  cal.className=(narrow?"cal one":"cal")+(paintMode?" painting":"");
   cal.style.gridTemplateColumns=narrow?"var(--lab) minmax(0,1fr)":"";
   cal.style.minWidth=narrow?"0":"";
   let g="<div></div>";
@@ -953,7 +989,10 @@ function render(short){
       if(bl){
         const idx=S.subjects.findIndex(s=>s.id===bl.s), s=S.subjects[idx];
         if(s){
-          const c=PAL[idx%PAL.length], run=planAt(date,i-1)?.s===bl.s;
+          const prev=planAt(date,i-1);
+          /* la racha solo sigue si además no cambia el fondo: si no, el bloque se queda sin nombre */
+          const c=PAL[idx%PAL.length],
+                run=prev?.s===bl.s&&prev?.mode===bl.mode&&catAt(x,i-1)===cat;
           const bg=cat?hx(CATS[cat].color,.15)
                       :bl.mode==="light"?"rgba(244,242,237,.065)":"rgba(244,242,237,.17)";
           g+=`<div class="cell study${bl.done?" done":""}${cat?" onroad":""}${hr}" ${dd}
@@ -1012,6 +1051,10 @@ function render(short){
       style="background:${d.load?hx("#E0542F",.12+.6*(d.load/maxL)):"transparent"}; color:${d.load/maxL>.55?"#140603":"var(--dim)"}">
       ${d.load?hNum(Math.round(d.load*SPH)):"—"}</div>`).join("");
   window.__bars=data;
+  document.getElementById("paintmode").setAttribute("aria-pressed",String(paintMode));
+  document.getElementById("mobtip").textContent=paintMode
+    ? "Arrastra para pintar. Apágalo para poder desplazarte."
+    : "Toca una casilla para cambiarla. Enciende Pintar para arrastrar.";
   document.getElementById("daypick").innerHTML=data.map(d=>`
     <button class="dchip ${d.date===TODAY?"today":""}" data-day="${d.x}" aria-pressed="${dayPick===d.x}">
       <span class="dd">${DAYS[d.x]}</span><span class="dn">${parse(d.date).getDate()}</span>
@@ -1043,25 +1086,32 @@ function render(short){
 const cal=document.getElementById("cal");
 let drag=null;
 const cellAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY); return el&&el.closest(".cell");};
+const brushValue=()=>brush.cat==="entreno"?`entreno|${brush.lvl}`
+                     :brush.cat==="clase"&&brush.subj?`clase|${brush.subj}`:brush.cat;
 function apply(c){
   const d=+c.dataset.d, i=+c.dataset.i, date=c.dataset.date;
   if(drag.erase) delete S.week[d][i];
-  else S.week[d][i]=brush.cat==="entreno"?`entreno|${brush.lvl}`:brush.cat;
+  else S.week[d][i]=brushValue();
   const cat=catAt(d,i);
   if(S.plan[date]?.[i]&&cat&&!CATS[cat].study){
     delete S.plan[date][i];
     if(!Object.keys(S.plan[date]).length) delete S.plan[date];
   }
 }
+const canDrag=()=>!narrow||paintMode;
 cal.addEventListener("pointerdown",e=>{
   const c=e.target.closest(".cell"); if(!c) return;
-  e.preventDefault(); cal.setPointerCapture(e.pointerId);
-  const cur=rawAt(+c.dataset.d,+c.dataset.i);
-  const same=cur===(brush.cat==="entreno"?`entreno|${brush.lvl}`:brush.cat);
-  drag={moved:false,start:c,erase:brush.cat===""||same};
+  if(canDrag()){ e.preventDefault(); try{ cal.setPointerCapture(e.pointerId); }catch(_){} }
+  const same=rawAt(+c.dataset.d,+c.dataset.i)===brushValue();
+  drag={moved:false, start:c, x:e.clientX, y:e.clientY,
+        armed:canDrag(), erase:brush.cat===""||same};
 });
 cal.addEventListener("pointermove",e=>{
   if(!drag) return;
+  if(!drag.armed){                       // sin modo pintar, mover el dedo es desplazarse
+    if(Math.abs(e.clientY-drag.y)>8||Math.abs(e.clientX-drag.x)>8) drag=null;
+    return;
+  }
   const c=cellAt(e); if(!c) return;
   if(!drag.moved){drag.moved=true; apply(drag.start);}
   apply(c); S.example=false; render();
@@ -1077,7 +1127,7 @@ function endDrag(){
   drag=null; save(); render();
 }
 cal.addEventListener("pointerup",endDrag);
-cal.addEventListener("pointercancel",endDrag);
+cal.addEventListener("pointercancel",()=>{ drag=null; });   // el navegador se quedó el gesto: no tocar nada
 
 /* ═══ tooltip ═══ */
 const tip=document.getElementById("tip");
@@ -1149,6 +1199,7 @@ document.getElementById("daypick").addEventListener("click",e=>{
   const b=e.target.closest("[data-day]"); if(!b) return;
   dayPick=+b.dataset.day; render();
 });
+document.getElementById("paintmode").onclick=()=>{ paintMode=!paintMode; render(); };
 document.getElementById("prev").onclick=()=>{weekOff--; render();};
 document.getElementById("next").onclick=()=>{weekOff++; render();};
 document.getElementById("gen").onclick=generate;
@@ -1226,7 +1277,6 @@ boot();
 </script>
 
 <script>
-/* funciona sin conexión una vez abierta: útil en viajes de competición */
 if("serviceWorker" in navigator){
   addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
